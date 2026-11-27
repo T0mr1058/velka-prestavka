@@ -1,0 +1,15 @@
+# Nasazení na Render.com: New → Blueprint → vybrat tento repozitář.
+services:
+  - type: web
+    name: velka-prestavka
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TEACHER_PASSWORD
+        sync: false # Render se na heslo zeptá při vytvoření služby

@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/figtree';
+
+@theme {
+  --color-board: #13231f;
+  --color-panel: #1b302b;
+  --color-raise: #26403a;
+  --color-line: #3a574f;
+  --color-chalk: #f4efe2;
+  --color-dim: #b3c4ba;
+  --color-sun: #f5c84c;
+  --color-coral: #ff7d66;
+  --color-mint: #7fd6b0;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-ring: ring 0.5s ease-in-out infinite;
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes ring { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+}
+
+@layer base {
+  html { background: var(--color-board); color: var(--color-chalk); color-scheme: dark; }
+  body { font-family: var(--font-sans); min-height: 100dvh; -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.5; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-sun); outline-offset: 3px; }
+}
+@layer components {
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold transition-colors; }
+  .btn-sun { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold transition-colors bg-sun text-board hover:bg-[#ffd96e]; }
+  .btn-line { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold transition-colors border border-line hover:bg-raise; }
+  .card { @apply rounded-2xl border border-line bg-panel; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Postavička hráče: chůze, dýchání, mrkání a otáčení. */
+.sprite * { transform-box: fill-box; }
+.sprite .leg, .sprite .arm { transform-origin: 50% 0; }
+.sprite-body { transform-origin: 50% 100%; animation: breathe 2.4s ease-in-out infinite; }
+.sprite .eyes { transform-origin: 50% 50%; animation: blink 4.2s infinite; }
+.sprite .back { display: none; }
+.player .tag { opacity: .95; }
+.walking .sprite-body { animation: step 0.36s ease-in-out infinite; }
+.walking .leg-l { animation: swing 0.36s ease-in-out infinite; }
+.walking .leg-r { animation: swing 0.36s ease-in-out infinite reverse; }
+.walking .arm-l { animation: swing 0.36s ease-in-out infinite reverse; }
+.walking .arm-r { animation: swing 0.36s ease-in-out infinite; }
+[data-dir='up'] .sprite .front, [data-dir='up'] .sprite .face { display: none; }
+[data-dir='up'] .sprite .back { display: inline; }
+[data-dir='left'] .sprite .face, [data-dir='right'] .sprite .face { transform: translateX(3px); }
+[data-dir='left'] .sprite { transform: scaleX(-1); }
+.sprite { transition: transform .12s; overflow: visible; display: block; }
+/* Činnosti postav */
+.fx-lookaround .head { animation: look 3.2s ease-in-out infinite; }
+.fx-tremble .arm { transform-origin: 50% 0; animation: tremble 0.14s linear infinite; }
+.fx-dizzy .sprite-body { animation: dizzy 2.6s ease-in-out infinite; }
+.fx-tap .leg-r { transform-origin: 50% 0; animation: tap 0.45s ease-in-out infinite; }
+.fx-tears .sprite-body { animation: sob 0.6s ease-in-out infinite; }
+.sprite .tear { animation: tear 1.4s ease-in infinite; }
+.sprite .puff { transform-origin: center; animation: puff 2.7s ease-out infinite; opacity: 0; }
+.sprite .pop { animation: pop 2.2s ease-in-out infinite; transform-origin: 33px 5px; }
+.sprite .bubble { animation: bubble 2.4s ease-out infinite; opacity: 0; }
+.sprite .drip { animation: drip 1.5s ease-in infinite; opacity: 0; }
+.sprite .napkin { transform-origin: center; animation: dab 0.7s ease-in-out infinite; }
+.sprite .screen { animation: glow 1.8s ease-in-out infinite; }
+@keyframes look { 0%, 20%, 100% { transform: translateX(0); } 30%, 45% { transform: translateX(-2px); } 60%, 80% { transform: translateX(2px); } }
+@keyframes tremble { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes dizzy { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes tap { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
+@keyframes sob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(1px) scaleY(.985); } }
+@keyframes tear { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(9px); opacity: 0; } }
+@keyframes puff { 0% { transform: translate(0, 0) scale(.5); opacity: .9; } 100% { transform: translate(9px, -16px) scale(2.2); opacity: 0; } }
+@keyframes pop { 0%, 55%, 100% { opacity: 0; transform: scale(.6); } 65%, 85% { opacity: 1; transform: scale(1); } }
+@keyframes bubble { 0% { transform: translateY(4px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-18px); opacity: 0; } }
+@keyframes drip { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(6px); opacity: 0; } }
+@keyframes dab { 50% { transform: translate(-2px, 2px) rotate(-10deg); } }
+@keyframes glow { 50% { opacity: .65; } }
+@keyframes swing { 0%, 100% { transform: rotate(28deg); } 50% { transform: rotate(-28deg); } }
+@keyframes step { 0%, 100% { transform: translateY(0); } 25%, 75% { transform: translateY(-2px); } 50% { transform: translateY(0); } }
+@keyframes breathe { 50% { transform: scaleY(0.975); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
