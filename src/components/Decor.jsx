@@ -82,12 +82,14 @@ function Art({ d, w, h }) {
       {[0.15, 0.4, 0.65].map((v) => <rect key={v} x={w * v} y={h * 0.2} width={w * 0.18} height={h * 0.6} rx="3" fill="#d9e0e3" stroke="#6c777d" />)}
     </>
     case 'canteen': return <>
+      {[0.12, 0.42, 0.72].flatMap((v) => [-0.42, 1.02].map((t) => <rect key={v + ',' + t} x={w * v} y={h * t} width={w * 0.16} height={h * 0.4} rx="3" fill="#5d7f9a" stroke="#3d5568" />))}
       <rect width={w} height={h} rx="4" fill="#d9c7a3" stroke={WOOD_D} strokeWidth="2" />
       {[0.12, 0.55].map((v) => <g key={v}><rect x={w * v} y={h * 0.18} width={w * 0.3} height={h * 0.62} rx="3" fill="#ff9b87" opacity=".8" /><circle cx={w * (v + 0.1)} cy={h * 0.5} r={h * 0.14} fill="#fff" /></g>)}
       <circle cx={w * 0.9} cy={h * 0.35} r={h * 0.1} fill="#f5c84c" />
     </>
     case 'blackboard': return <><rect width={w} height={h} rx="2" fill="#24473b" stroke={WOOD_D} strokeWidth="3" /><path d={`M${w * 0.1} ${h * 0.5}q${w * 0.1}-6 ${w * 0.2} 0t${w * 0.2} 0M${w * 0.6} ${h * 0.45}h${w * 0.25}`} stroke="#f4efe2" strokeWidth="2" fill="none" opacity=".7" /></>
-    case 'desk': return <><rect width={w} height={h} rx="3" fill={d.tone || '#b59671'} stroke={WOOD_D} strokeWidth="2" /><rect x={w * 0.15} y={h * 0.25} width={w * 0.2} height={h * 0.45} fill="#f4efe2" opacity=".8" /></>
+    case 'desk': return <>
+      {d.chairs && [0.2, 0.62].map((v) => <rect key={v} x={w * v} y={h * 1.1} width={w * 0.2} height={h * 0.55} rx="3" fill="#5d7f9a" stroke="#3d5568" />)}<rect width={w} height={h} rx="3" fill={d.tone || '#b59671'} stroke={WOOD_D} strokeWidth="2" /><rect x={w * 0.15} y={h * 0.25} width={w * 0.2} height={h * 0.45} fill="#f4efe2" opacity=".8" /></>
     case 'bars': return Array.from({ length: 12 }, (_, i) => <rect key={i} x={(w / 12) * i + 4} width="6" height={h} fill={WOOD} />)
     case 'mat': return <rect width={w} height={h} rx="6" fill="#3e64a8" stroke="#2a4677" strokeWidth="3" />
     case 'lockedDoor': return <>
@@ -95,6 +97,38 @@ function Art({ d, w, h }) {
       <line x1={w / 2} x2={w / 2} y1={h * 0.15} y2={h * 0.85} stroke="#4a3626" strokeWidth="2" />
       <rect x={w / 2 - 7} y={h * 0.38} width="14" height="11" rx="2" fill="#d9b44a" /><path d={`M${w / 2 - 4} ${h * 0.4}v-4a4 4 0 0 1 8 0v4`} stroke="#d9b44a" strokeWidth="2.5" fill="none" />
     </>
+    case 'hooks': return <>
+      <rect width={w * 0.35} height={h} rx="2" fill="#7d6450" />
+      {['#d0634f', '#4f8fd0', '#f5c84c', '#7fd6b0', '#9a72d8'].map((c, i) => <path key={c} d={`M${w * 0.2} ${h * (0.05 + i * 0.19)}h${w * 0.75}l-${w * 0.1} ${h * 0.15}h-${w * 0.6}z`} fill={c} stroke="rgb(0 0 0 / .3)" />)}
+    </>
+    case 'towel': return <rect width={w} height={h} rx="3" fill="#f4efe2" stroke="#c9c2b0" strokeDasharray="3 2" />
+    case 'shoes': return <>
+      <rect width={w} height={h} rx="3" fill="#6f5139" />
+      {[0.08, 0.38, 0.68].map((v, i) => <g key={v}>{[0, 0.13].map((o) => <ellipse key={o} cx={w * (v + 0.06 + o)} cy={h / 2} rx={w * 0.05} ry={h * 0.32} fill={['#f4efe2', '#d0634f', '#23282b'][i]} />)}</g>)}
+    </>
+    case 'coffee': return <>
+      <rect width={w} height={h} rx="4" fill="#3a3330" stroke={LINE} strokeWidth="2" />
+      <rect x={w * 0.15} y={h * 0.15} width={w * 0.7} height={h * 0.25} rx="2" fill="#8fd3ff" opacity=".7" />
+      <rect x={w * 0.3} y={h * 0.55} width={w * 0.4} height={h * 0.32} rx="2" fill="#1b1716" /><circle cx={w / 2} cy={h * 0.72} r={w * 0.1} fill="#f4efe2" />
+    </>
+    case 'marks': return Array.from({ length: 4 }, (_, i) => <rect key={i} x={(w / 4) * i + 6} y={h * 0.3} width={w / 4 - 12} height={h * 0.4} rx="2" fill="#f5c84c" opacity=".35" />)
+    case 'dryer': return <><rect width={w} height={h} rx="4" fill="#dfe4e8" stroke="#9aa3ab" strokeWidth="2" /><rect x={w * 0.25} y={h * 0.65} width={w * 0.5} height={h * 0.18} rx="2" fill="#555" /></>
+    case 'towels': return <><rect width={w} height={h} rx="3" fill="#cfd6dc" stroke="#9aa3ab" strokeWidth="2" /><rect x={w * 0.2} y={h * 0.7} width={w * 0.6} height={h * 0.25} fill="#fff" /></>
+    case 'sign': return <><rect width={w} height={h} rx="4" fill="#f5c84c" opacity=".9" /><path d={`M${w * 0.2} ${h * 0.75}l${w * 0.1}-${h * 0.5}l${w * 0.1} ${h * 0.5}z`} fill="#2a211d" /><rect x={w * 0.5} y={h * 0.35} width={w * 0.35} height={h * 0.12} fill="#2a211d" /><rect x={w * 0.5} y={h * 0.58} width={w * 0.25} height={h * 0.12} fill="#2a211d" /></>
+    case 'shelf': return <>
+      <rect width={w} height={h} rx="2" fill="#7a5a3e" stroke="#4a3626" strokeWidth="2" />
+      {Array.from({ length: 14 }, (_, i) => <rect key={i} x={4 + i * ((w - 8) / 14)} y={h * 0.15} width={(w - 8) / 14 - 1.5} height={h * (0.55 + (i % 3) * 0.1)} fill={['#d0634f', '#4f8fd0', '#f5c84c', '#7fd6b0', '#9a72d8', '#e07fae'][i % 6]} />)}
+    </>
+    case 'lamp': return <><circle cx={w / 2} cy={h / 2} r={w * 0.45} fill="#f5c84c" opacity=".25" /><circle cx={w / 2} cy={h / 2} r={w * 0.28} fill="#f7e3a1" stroke="#c9a04a" strokeWidth="2" /></>
+    case 'cupboard': return <><rect width={w} height={h} rx="3" fill="#8a6a48" stroke={WOOD_D} strokeWidth="2" /><line x1={w / 2} x2={w / 2} y1="3" y2={h - 3} stroke={WOOD_D} strokeWidth="2" /><circle cx={w / 2 - 5} cy={h / 2} r="2" fill="#d9b44a" /><circle cx={w / 2 + 5} cy={h / 2} r="2" fill="#d9b44a" /></>
+    case 'court': return <g fill="none" stroke="#f4efe2" strokeOpacity=".55" strokeWidth="3">
+      <rect width={w} height={h} rx="2" /><path d={`M0 ${h / 2}H${w}`} /><circle cx={w / 2} cy={h / 2} r={h * 0.14} />
+      <path d={`M${w * 0.3} 0v${h * 0.22}a${w * 0.2} ${h * 0.1} 0 0 0 ${w * 0.4} 0V0`} />
+    </g>
+    case 'hoop': return <><rect x={w * 0.15} width={w * 0.7} height={h * 0.35} rx="2" fill="#fff" stroke="#c74a3f" strokeWidth="2" /><ellipse cx={w / 2} cy={h * 0.6} rx={w * 0.2} ry={h * 0.18} fill="none" stroke="#e07a33" strokeWidth="3" /></>
+    case 'poster': return <><rect width={w} height={h} rx="2" fill={['#ff9b87', '#8cb8ff', '#7fd6b0', '#f5c84c'][d.tone % 4]} /><rect x={w * 0.12} y={h * 0.25} width={w * 0.5} height={h * 0.18} fill="#2a211d" opacity=".6" /><rect x={w * 0.12} y={h * 0.55} width={w * 0.7} height={h * 0.12} fill="#2a211d" opacity=".35" /></>
+    case 'clock': return <><circle cx={w / 2} cy={h / 2} r={h * 0.46} fill="#f4efe2" stroke="#2a211d" strokeWidth="2" /><path d={`M${w / 2} ${h / 2}v-${h * 0.3}M${w / 2} ${h / 2}h${h * 0.22}`} stroke="#2a211d" strokeWidth="2" strokeLinecap="round" /></>
+    case 'extinguisher': return <><rect x={w * 0.15} y={h * 0.2} width={w * 0.7} height={h * 0.78} rx={w * 0.3} fill="#d33b2c" /><rect x={w * 0.3} y="0" width={w * 0.4} height={h * 0.25} fill="#2a2a2a" /></>
     default: return null
   }
 }

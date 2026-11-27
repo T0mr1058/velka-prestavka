@@ -124,7 +124,7 @@ export function Sprite({ look, mood = 'neutral', activity = {}, emoji, size = 1,
 const SKINS = ['#f3cfb0', '#e8b48c', '#c98e62', '#a9714b', '#7a4e33']
 const HAIRS = ['#2b1d17', '#4a2f1d', '#7a4a21', '#c9a04a', '#1c1412', '#b5532a']
 const hash = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7)
-export function PlayerSprite({ student }) {
+export function PlayerSprite({ student, size = 1 }) {
   const h = hash(student.id || student.nickname)
-  return <Sprite look={{ skin: SKINS[h % SKINS.length], hair: HAIRS[(h >> 3) % HAIRS.length], shirt: student.color }} mood="player" emoji={student.emoji} />
+  return <Sprite look={{ skin: SKINS[h % SKINS.length], hair: HAIRS[(h >> 3) % HAIRS.length], shirt: student.color }} mood="player" emoji={student.emoji} size={size} />
 }

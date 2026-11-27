@@ -76,7 +76,11 @@ export function World({ s, state, act, session, moodOf, onList }) {
   const nc = near && getCharacter(s, near), done = nc && !!state.talks[near]
   return (
     <main className="relative flex-1 overflow-hidden bg-[#0c1714]" ref={view} style={{ touchAction: 'none' }} aria-label="Mapa školy. Pohyb: W A S D nebo šipky. Rozhovor: E.">
-      <div ref={world} className="absolute top-0 left-0 origin-top-left will-change-transform" style={{ width: L.W * T, height: L.H * T }}>
+      <div ref={world} className="absolute top-0 left-0 origin-top-left will-change-transform" style={{
+        width: L.W * T, height: L.H * T, borderRadius: 6,
+        // Zdi: tmavé cihly.
+        background: `repeating-linear-gradient(0deg, transparent 0 ${T / 4 - 2}px, rgb(0 0 0 / .35) ${T / 4 - 2}px ${T / 4}px), repeating-linear-gradient(90deg, transparent 0 ${T / 2 - 2}px, rgb(0 0 0 / .25) ${T / 2 - 2}px ${T / 2}px), #3a3f3c`,
+      }}>
         <Floor r={L.corridor} color="#3a4d48" label={null} />
         {L.locked.map((r) => <Floor key={r.id} r={r} color="#5a4a3a" label />)}
         {L.doors.map((d, i) => <Floor key={i} r={d} color="#3a4d48" />)}
@@ -122,12 +126,22 @@ export function World({ s, state, act, session, moodOf, onList }) {
 
 const Kbd = ({ children }) => <kbd className="mx-0.5 rounded border border-line bg-raise px-1.5 font-sans text-xs font-bold text-chalk">{children}</kbd>
 
+// Vzory podlah (barva místnosti zůstává základem, aby šly lokace rozlišit).
+const grid = (c = '0 0 0 / .14', step = T) => `repeating-linear-gradient(0deg, transparent 0 ${step - 1}px, rgb(${c}) ${step - 1}px ${step}px), repeating-linear-gradient(90deg, transparent 0 ${step - 1}px, rgb(${c}) ${step - 1}px ${step}px)`
+const FLOOR = {
+  lino: (b) => `${grid()}, ${b}`,
+  tiles: (b) => `${grid('255 255 255 / .18', T / 2)}, repeating-conic-gradient(rgb(255 255 255 / .09) 0 25%, transparent 0 50%) 0 0 / ${T}px ${T}px, ${b}`,
+  wood: (b) => `repeating-linear-gradient(0deg, transparent 0 ${T / 3 - 1}px, rgb(0 0 0 / .18) ${T / 3 - 1}px ${T / 3}px), repeating-linear-gradient(90deg, transparent 0 ${T * 1.5}px, rgb(0 0 0 / .12) ${T * 1.5}px ${T * 1.5 + 1}px), ${b}`,
+  parquet: (b) => `repeating-linear-gradient(90deg, transparent 0 ${T / 2 - 1}px, rgb(0 0 0 / .16) ${T / 2 - 1}px ${T / 2}px), linear-gradient(#c08a52, #b07c46)`,
+  rubber: (b) => `radial-gradient(rgb(255 255 255 / .12) 1px, transparent 1.5px) 0 0 / 9px 9px, radial-gradient(rgb(0 0 0 / .2) 1px, transparent 1.5px) 4px 5px / 11px 11px, ${b}`,
+}
 function Floor({ r, color, label }) {
+  const base = `color-mix(in oklab, ${color} 42%, #1d2a27)`
   return (
     <div className="absolute" style={{
       left: r.x * T, top: r.y * T, width: r.w * T, height: r.h * T,
-      background: `repeating-linear-gradient(0deg, transparent 0 ${T - 1}px, rgb(0 0 0 / .12) ${T - 1}px ${T}px), repeating-linear-gradient(90deg, transparent 0 ${T - 1}px, rgb(0 0 0 / .12) ${T - 1}px ${T}px), color-mix(in oklab, ${color} 42%, #1d2a27)`,
-      boxShadow: label ? 'inset 0 6px 0 rgb(255 255 255 / .06), inset 0 -2px 0 rgb(0 0 0 / .3)' : undefined,
+      background: (FLOOR[r.floor] || FLOOR.lino)(base),
+      boxShadow: label ? 'inset 0 0 0 3px rgb(0 0 0 / .25), inset 0 10px 14px -8px rgb(0 0 0 / .5)' : undefined,
     }} />
   )
 }

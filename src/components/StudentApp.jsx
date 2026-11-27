@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, Bell, Clock, DoorOpen, HeartHandshake, MapPin, WifiOff } from 'lucide-react'
+import { ArrowLeft, Bell, Clock, DoorOpen, MapPin, WifiOff } from 'lucide-react'
 import { icons } from './icons.js'
 import { World } from './World.jsx'
+import { Done, Gym } from './Finale.jsx'
 import { Avatar, Badge } from './Avatar.jsx'
 import { request, ringBell, socket, store, unlockAudio } from '../lib/client.js'
-import { dominantStyle, getCharacter, getPath, gymCards, reduce, replay, summaryFor } from '../engine/gameEngine.js'
+import { getPath, reduce, replay } from '../engine/gameEngine.js'
 
 const KEY = 'vp:zak'
 
@@ -231,57 +232,6 @@ function BellScreen({ s, act }) {
       <h1 className="text-5xl font-extrabold">{s.texts.bellTitle}</h1>
       <p className="max-w-sm text-lg text-dim">{s.texts.bellText}</p>
       <button className="btn-sun mt-4 w-full" onClick={() => act('gym')}>Pokračovat: {s.texts.act2Title}</button>
-    </Main>
-  )
-}
-
-function Gym({ s, state, act }) {
-  const cards = gymCards(s, state), card = cards[state.gymIndex]
-  const next = () => { act('next'); scrollTo(0, 0) }
-  const p = card.cid && getPath(s, state, card.cid), cons = p?.second.consequence
-  const blocked = cons?.choices?.length && !p.gym
-  return (
-    <Main>
-      <div className="flex gap-1.5" aria-label={`Karta ${state.gymIndex + 1} z ${cards.length}`}>{cards.map((_, i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= state.gymIndex ? 'bg-sun' : 'bg-raise'}`} />)}</div>
-      <article key={state.gymIndex} className="flex animate-rise flex-col gap-4 rounded-2xl bg-[#4a3324] p-5">
-        {card.type === 'intro' && <><h1 className="text-4xl font-extrabold">{s.texts.act2Title}</h1><p className="text-xl leading-relaxed">{s.texts.act2Intro}</p></>}
-        {card.type === 'consequence' && <>
-          <div className="flex items-end gap-4"><Avatar character={p.character} mood={cons.mood} className="w-28" /><h1 className="pb-3 text-3xl font-extrabold">{p.character.name}</h1></div>
-          <p className="text-xl leading-relaxed">{cons.text}</p>
-          {p.gym && <><Bubble me>{p.gym.label}</Bubble><p className="animate-rise text-xl leading-relaxed">{p.gym.result}</p></>}
-        </>}
-        {card.type === 'missed' && <>
-          <h1 className="text-3xl font-extrabold">{s.texts.missedTitle}</h1><p>{s.texts.missedIntro}</p>
-          {card.cids.map((id) => { const c = getCharacter(s, id); return <div key={id} className="flex items-start gap-3"><Avatar character={c} mood="stressed" className="w-16 shrink-0" /><p><b>{c.name}.</b> {c.missed}</p></div> })}
-        </>}
-      </article>
-      <div className="mt-auto flex flex-col gap-2.5">
-        {blocked ? cons.choices.map((g) => <button key={g.id} onClick={() => act('gymChoose', { o: g.id })} className="min-h-12 rounded-xl border border-line bg-raise px-4 py-3 text-left text-lg hover:border-sun">{g.label}</button>)
-          : <button className="btn-sun" onClick={next}>{state.gymIndex + 1 === cards.length ? 'Zobrazit ohlédnutí' : 'Dál'}</button>}
-      </div>
-    </Main>
-  )
-}
-
-function Done({ s, state, reset }) {
-  const { main, secondary } = dominantStyle(s, state)
-  return (
-    <Main>
-      <div><h1 className="text-4xl font-extrabold">{s.texts.endTitle}</h1><p className="mt-2 text-dim">{s.texts.endText}</p></div>
-      <section className="rounded-2xl p-5 text-board" style={{ background: main.color }}>
-        <p className="font-semibold">Nejčastěji komunikuješ jako</p>
-        <h2 className="text-3xl font-extrabold">{main.name}</h2><p className="mt-2 text-lg">{main.description}</p>
-        {secondary && <p className="mt-3">Objevil se u tebe také styl <b>{secondary.name}</b>.</p>}
-      </section>
-      <h2 className="text-2xl font-bold">Co tvá rozhodnutí znamenala</h2>
-      {state.order.map((cid) => { const { character: c, second } = getPath(s, state, cid); return (
-        <article key={cid} className="card flex items-start gap-3 p-4"><Avatar character={c} mood={second.consequence.mood} className="w-16 shrink-0" /><div><h3 className="text-lg font-bold">{c.name}</h3><p className="text-dim">{summaryFor(s, state, cid)}</p></div></article>
-      ) })}
-      {s.help.length > 0 && <section className="rounded-2xl border-2 border-mint p-5">
-        <h2 className="flex items-center gap-2 text-xl font-bold"><HeartHandshake className="text-mint" /> {s.texts.helpTitle}</h2>
-        <ul className="mt-3 flex flex-col gap-3">{s.help.map((h) => <li key={h.name}><b>{h.name}:</b> {/^[\d +]+$/.test(h.contact) ? <a className="font-bold text-mint underline" href={`tel:${h.contact.replace(/ /g, '')}`}>{h.contact}</a> : h.contact}{h.note && <span className="block text-sm text-dim">{h.note}</span>}</li>)}</ul>
-      </section>}
-      <button className="btn-line" onClick={reset}>Uvolnit zařízení pro dalšího žáka</button>
     </Main>
   )
 }

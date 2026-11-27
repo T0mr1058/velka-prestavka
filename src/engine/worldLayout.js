@@ -1,6 +1,6 @@
 // 2D mapa školy generovaná ze scénáře: místnosti nad a pod chodbou, každá s dveřmi.
 // Jednotky jsou dlaždice; rozvržení nemá žádný obsah, jen geometrii.
-import { DECOR_SETS, decorFor } from './decor.js'
+import { DECOR_SETS, FLOORS, decorFor } from './decor.js'
 
 export const ROOM_W = 9, ROOM_H = 7, CORRIDOR_H = 3
 
@@ -33,6 +33,7 @@ export function buildLayout(s) {
       decor.push({ ...d, x: r.x + d.x, y: r.up ? r.y + d.y : r.y + r.h - d.y - d.h, flip: !r.up })
     }
   }
+  for (const r of [...rooms, classroom, ...locked]) r.floor = FLOORS[r.location ? decorFor(r.location) : r === classroom ? 'classroom' : 'gym']
   for (const r of locked) decor.push({ kind: 'lockedDoor', ...doorOf(r), solid: true, flip: !r.up })
 
   // Chodba jako lokace: postávající u horní zdi mezi dveřmi, lavičky u dolní zdi, lavice v rohu na konci.
@@ -58,6 +59,16 @@ export function buildLayout(s) {
     decor.push({ kind: 'plant', x: corridor.x + 0.1, y: cy + 0.1, w: 0.8, h: 0.8, solid: true })
     const [ba, bb] = free(true).find(([a, b]) => b - a >= 4 && !npcs.some((n) => n.x > a && n.x < b)) || free(true).find(([a, b]) => b - a >= 4) || []
     if (ba !== undefined) decor.push({ kind: 'board', x: (ba + bb) / 2 - 1.3, y: cy, w: 2.6, h: 0.35 })
+    // Plakáty na horní zdi, hodiny, hasicí přístroj a koše.
+    let tone = 0
+    for (const [a, b] of free(true)) {
+      if (a === ba || b - a < 3 || a <= corridor.x || b >= end) continue
+      const x = (a + b) / 2 + (npcs.some((n) => n.x > a && n.x < b) ? 2 : 0)
+      if (x + 0.6 < b) decor.push({ kind: 'poster', x: x - 0.55, y: cy, w: 1.1, h: 0.32, tone: tone++ })
+    }
+    decor.push({ kind: 'clock', x: corridor.x + corridor.w / 2 - 0.3, y: cy - 0.05, w: 0.6, h: 0.4 })
+    decor.push({ kind: 'extinguisher', x: corridor.x + 1.1, y: cy + 0.1, w: 0.4, h: 0.55, solid: true })
+    decor.push({ kind: 'bin', x: corridor.x + 0.15, y: cy + corridor.h - 0.75, w: 0.6, h: 0.6, solid: true })
     for (const [a0, b0] of free(false)) {
       const a = Math.max(a0 + 0.4, corridor.x + 1.2), b = Math.min(b0 - 0.4, end - 1.2), len = b - a
       if (len < 2.8) continue
