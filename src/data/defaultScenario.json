@@ -49,6 +49,7 @@
       "name": "Empatický spojenec",
       "short": "Empatická / konstruktivní",
       "color": "#7fd6b0",
+      "gesture": "reach",
       "description": "Ptáš se, nasloucháš a hledáš další krok společně s druhým. Pozor jen, aby naslouchání neskončilo slibem mlčení: u vážných věcí patří do příběhu i dospělý."
     },
     {
@@ -56,6 +57,7 @@
       "name": "Tichý pozorovatel",
       "short": "Pasivní / stranou",
       "color": "#8cb8ff",
+      "gesture": "shrug",
       "description": "Všímáš si, ale často necháváš věci plynout. Někdy stačí jedna věta nebo přivolaný dospělý, aby druhý nezůstal bez pomoci."
     },
     {
@@ -63,6 +65,7 @@
       "name": "Tahoun party",
       "short": "Konformní / s partou",
       "color": "#f5c84c",
+      "gesture": "cheer",
       "description": "Držíš partu pohromadě a umíš se přizpůsobit. Stejnou energii můžeš použít i na to, abys řekl/a ne, když parta míří špatně."
     },
     {
@@ -70,6 +73,7 @@
       "name": "Přímý vyzývatel",
       "short": "Konfrontační / moralizující",
       "color": "#ff7d66",
+      "gesture": "point",
       "description": "Nebojíš se ozvat a říct, že je něco špatně. Když odvaze přidáš zvědavost a klid, lidé se před tebou nebudou muset bránit."
     }
   ],

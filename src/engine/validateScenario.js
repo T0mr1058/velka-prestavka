@@ -6,6 +6,7 @@ const COLOR = /^#[0-9a-f]{6}$/i
 const ICONS = ['armchair', 'book', 'bus', 'coffee', 'cup-soda', 'door-open', 'droplets', 'dumbbell', 'home', 'map-pin', 'monitor', 'school', 'shirt', 'trees', 'users', 'utensils']
 export const DECOR = ['lockers', 'vending', 'toilets', 'hallway', 'commons', 'classroom', 'canteen', 'lounge', 'gym', 'plants']
 export const ACTIVITY = { pose: ['stand', 'sit'], prop: ['none', 'phone', 'tin', 'bottle', 'vape', 'bag'], seat: ['any', 'bench', 'corner'], effect: ['none', 'lookaround', 'tremble', 'dizzy', 'tap', 'tears', 'laugh', 'hearts', 'drip'] }
+export const GESTURES = ['reach', 'point', 'shrug', 'cheer', 'talk']
 const ID = /^[\w-]{1,40}$/
 
 export function validateScenario(s) {
@@ -45,6 +46,7 @@ export function validateScenario(s) {
     const p = `styles.${x.id}`
     str(x.name, p + '.name'); str(x.short, p + '.short'); str(x.description, p + '.description')
     if (!COLOR.test(x.color)) err(p + '.color', 'použijte barvu ve tvaru #aabbcc')
+    if (x.gesture !== undefined && !GESTURES.includes(x.gesture)) err(p + '.gesture', `použijte jedno z gest: ${GESTURES.join(', ')}`)
     return x.id
   }))
   if (Array.isArray(s.locations) && s.locations.filter((l) => l?.area === 'corridor').length > 1) err('locations', 'chodbu (area: corridor) může mít jen jedna lokace')
@@ -76,6 +78,7 @@ export function validateScenario(s) {
     const choice = (o, q) => {
       str(o.label, q + '.label'); str(o.reaction, q + '.reaction'); mood(o.mood, q + '.mood')
       if (!styles.has(o.style)) err(q + '.style', `styl „${o.style}“ neexistuje`)
+      if (o.gesture !== undefined && !GESTURES.includes(o.gesture)) err(q + '.gesture', `použijte jedno z gest: ${GESTURES.join(', ')}`)
     }
     for (const o of list(c.options, p + '.options', 3, 3)) {
       const q = `${p}.options.${o.id}`

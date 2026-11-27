@@ -85,3 +85,36 @@
 
 .run-across { animation: run-across 5s linear infinite; }
 @keyframes run-across { 0% { transform: translateX(-130px); } 50% { transform: translateX(130px); } 50.01% { transform: translateX(130px) scaleX(-1); } 100% { transform: translateX(-130px) scaleX(-1); } }
+
+/* Scénka v rozhovoru: gesta hráče (g-*) a emoce postavy (e-*). */
+.actor { transition: transform .3s; }
+.g-reach { animation: g-step 0.5s ease-out both; }
+.g-reach .arm-r { animation: arm-to 0.5s ease-out both; --arm: -75deg; }
+.g-point { animation: g-lunge 0.7s ease-out both; }
+.g-point .arm-r { animation: arm-to 0.25s ease-out both; --arm: -100deg; }
+.g-shrug { animation: g-back 0.5s ease-out both; }
+.g-shrug .arm-l { animation: arm-to 0.4s ease-out both; --arm: 40deg; }
+.g-shrug .arm-r { animation: arm-to 0.4s ease-out both; --arm: -40deg; }
+.g-shrug .head { animation: tilt 0.6s ease-out both; }
+.g-cheer { animation: hop 0.45s ease-out 2; }
+.g-cheer .arm-r { animation: arm-to 0.3s ease-out both; --arm: -165deg; }
+.g-talk .head { animation: nod 0.5s ease-in-out 2; }
+.e-angry { animation: shake 0.09s linear 7; }
+.e-angry .sprite { filter: drop-shadow(0 0 6px rgb(255 80 60 / .7)); }
+.e-stressed { animation: cower 0.4s ease-out both; }
+.e-stressed .sprite-body { animation: tremble 0.12s linear infinite; }
+.e-relieved { animation: hop 0.45s ease-out 2; }
+.e-neutral .head { animation: nod 0.6s ease-in-out 2; }
+.emote { animation: emote-pop 0.45s cubic-bezier(.2,1.6,.4,1) both; }
+.typing { animation: typing 0.9s ease-in-out infinite; }
+@keyframes arm-to { to { transform: rotate(var(--arm)); } }
+@keyframes g-step { to { transform: translateX(26px); } }
+@keyframes g-back { to { transform: translateX(-16px); } }
+@keyframes g-lunge { 40% { transform: translateX(30px); } 100% { transform: translateX(20px); } }
+@keyframes hop { 50% { transform: translateY(-14px); } }
+@keyframes nod { 50% { transform: rotate(8deg) translateY(1px); } }
+@keyframes tilt { to { transform: rotate(-10deg); } }
+@keyframes shake { 0%, 100% { transform: translateX(-4px); } 50% { transform: translateX(4px); } }
+@keyframes cower { to { transform: translateY(4px) scale(.94); } }
+@keyframes emote-pop { from { transform: scale(0) translateY(10px); opacity: 0; } }
+@keyframes typing { 50% { transform: translateY(-4px); opacity: .5; } }

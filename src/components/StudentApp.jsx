@@ -3,6 +3,7 @@ import { ArrowLeft, Bell, Clock, DoorOpen, MapPin, WifiOff } from 'lucide-react'
 import { icons } from './icons.js'
 import { World } from './World.jsx'
 import { Done, Gym } from './Finale.jsx'
+import { TalkStage } from './TalkStage.jsx'
 import { Avatar, Badge } from './Avatar.jsx'
 import { request, ringBell, socket, store, unlockAudio } from '../lib/client.js'
 import { getPath, reduce, replay } from '../engine/gameEngine.js'
@@ -192,11 +193,18 @@ const shuffle = (opts, seed) => {
 }
 const Bubble = ({ children, me }) => <p className={`max-w-[90%] animate-rise rounded-2xl px-4 py-3 text-lg leading-snug ${me ? 'self-end rounded-br-sm bg-sun text-board' : 'self-start rounded-bl-sm bg-raise'}`}>{children}</p>
 
+const Typing = () => <p className="flex gap-1 self-start rounded-2xl rounded-bl-sm bg-raise px-4 py-4" aria-label="Postava reaguje">{[0, 1, 2].map((i) => <span key={i} className="typing size-2 rounded-full bg-dim" style={{ animationDelay: `${i * 0.15}s` }} />)}</p>
+
 function Talk({ s, state, act, session }) {
   const { character: c, first, second } = getPath(s, state, state.active)
   const l = s.locations.find((x) => x.id === c.locationId)
   const end = useRef(null)
-  useEffect(() => { if (first) end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }) }, [first, second])
+  const last = second || first
+  // Scénka se přehraje jen po nové volbě, ne po obnovení stránky.
+  const [playing, setPlaying] = useState(false)
+  const seen = useRef(last?.id)
+  useEffect(() => { if (last && last.id !== seen.current) { seen.current = last.id; setPlaying(true) } }, [last])
+  useEffect(() => { if (first) end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }) }, [first, second, playing])
   useEffect(() => {
     if (first) return
     const esc = (e) => e.key === 'Escape' && act('cancel')
@@ -206,18 +214,21 @@ function Talk({ s, state, act, session }) {
   const opts = second ? [] : shuffle(first ? first.followUps : c.options, session.id + c.id + (first?.id || ''))
   return (
     <Main className="!p-0">
-      <div className="flex items-end gap-3 px-4 pt-4" style={{ background: `linear-gradient(color-mix(in oklab, ${l.color} 50%, #13231f), color-mix(in oklab, ${l.color} 22%, #13231f))` }}>
-        <Avatar character={c} mood={(second || first || c).mood} className="w-36" />
-        <div className="min-w-0 pb-5"><h1 className="text-3xl font-extrabold">{c.name}</h1><p>{c.spot || l.name}</p></div>
-        {!first && <button onClick={() => act('cancel')} className="btn-line mb-4 ml-auto min-h-10 shrink-0 self-start bg-board/70 px-3 py-2 text-sm whitespace-nowrap"><ArrowLeft size={16} /> Zpět</button>}
-      </div>
+      <TalkStage s={s} c={c} loc={l} session={session} mood={(last || c).mood} prevMood={(second ? first : c).mood} pick={last} playing={playing} onDone={() => setPlaying(false)}>
+        <div className="absolute inset-x-0 top-0 flex items-start gap-3 p-3">
+          <div className="rounded-xl bg-black/45 px-3 py-1.5"><h1 className="text-2xl leading-tight font-extrabold">{c.name}</h1><p className="text-sm">{c.spot || l.name}</p></div>
+          {!first && <button onClick={() => act('cancel')} className="btn-line ml-auto min-h-10 shrink-0 bg-board/70 px-3 py-2 text-sm whitespace-nowrap"><ArrowLeft size={16} /> Zpět</button>}
+          {playing && <span className="ml-auto rounded-lg bg-black/45 px-2 py-1 text-xs text-dim">Klepni pro přeskočení</span>}
+        </div>
+      </TalkStage>
       <div className="flex flex-1 flex-col gap-3 px-4" aria-live="polite">
         {c.intro.map((t) => <Bubble key={t}>{t}</Bubble>)}
-        {first && <><Bubble me>{first.label}</Bubble><Bubble>{first.reaction}</Bubble></>}
-        {second && <><Bubble me>{second.label}</Bubble><Bubble>{second.reaction}</Bubble></>}
+        {first && <><Bubble me>{first.label}</Bubble>{playing && !second ? <Typing /> : <Bubble>{first.reaction}</Bubble>}</>}
+        {second && <><Bubble me>{second.label}</Bubble>{playing ? <Typing /> : <Bubble>{second.reaction}</Bubble>}</>}
       </div>
       <div ref={end} className="flex scroll-mb-4 flex-col gap-2.5 border-t border-line bg-panel p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-        {second ? <button className="btn-sun" onClick={() => { act('leave'); scrollTo(0, 0) }}><DoorOpen size={20} /> Jít dál</button>
+        {playing ? <p className="py-3 text-center text-dim">{c.name} reaguje…</p>
+          : second ? <button className="btn-sun" onClick={() => { act('leave'); scrollTo(0, 0) }}><DoorOpen size={20} /> Jít dál</button>
           : <><p className="font-semibold text-dim">Co uděláš?{!first && <span className="font-normal"> Ještě můžeš odejít bez ztráty času (Esc).</span>}</p>{opts.map((o) => <button key={o.id} onClick={() => act('choose', { o: o.id })} className="min-h-12 rounded-xl border border-line bg-raise px-4 py-3 text-left text-lg leading-snug transition-colors hover:border-sun">{o.label}</button>)}</>}
       </div>
     </Main>
