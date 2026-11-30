@@ -143,20 +143,21 @@
       "mood": "neutral",
       "intro": [
         "Mára se rozhlédne, jestli někdo nejde, a cvakne víčkem malé kulaté krabičky se sáčky.",
-        "„Hele, před tělákem to fakt nakopne. Je to šedesátka, žádný kouř, nikdo nic nepozná. Dáš si?“"
+        "„Hele, před tělákem to fakt nakopne. Šedesátka, žádnej kouř, nikdo nic nepozná. Půlka týmu to dneska má.“",
+        "Dneska se běží na čas a minule tě poslední kolečko úplně sejmulo. „Dáš si? Jeden tě nezabije.“"
       ],
       "options": [
         {
           "id": "a",
           "style": "conform",
-          "label": "„Tak jo, jeden zkusím.“",
+          "label": "„Tak jo, jeden. Ať to dneska nepokazím.“",
           "reaction": "Mára ti podá sáček. „Vidíš, v pohodě. Pod ret a hotovo.“ Trochu to pálí, jinak se nic neděje.",
           "mood": "relieved",
           "followUps": [
             {
               "id": "a1",
               "style": "conform",
-              "label": "Nechám si ho až do zvonění.",
+              "label": "Nechám si ho tam. Zatím je mi fajn.",
               "reaction": "„Jsi v tom dobře.“ Mára ti plácne. Sáček zůstává pod rtem a ty se cítíš úplně normálně.",
               "mood": "relieved",
               "consequence": {
@@ -182,7 +183,7 @@
             {
               "id": "a2",
               "style": "confront",
-              "label": "Po minutě ho vyplivnu. „Tohle mi nedělá dobře.“",
+              "label": "Začne mi bušit srdce. Vyplivnu ho: „Na mě je to moc.“",
               "reaction": "Mára pokrčí rameny. „Každej to zvládá jinak.“ Trochu se odtáhne, ale krabičku zaklapne.",
               "mood": "neutral",
               "consequence": {
@@ -196,14 +197,14 @@
         {
           "id": "b",
           "style": "confront",
-          "label": "„Seš normální? Vždyť si ničíš tělo. To je fet.“",
-          "reaction": "Mára zčervená. „Klid, mami. Nikdo se tě neprosil o přednášku.“",
+          "label": "„Ne. A ty bys taky neměl, je to návykový jak cigára.“",
+          "reaction": "Mára protočí oči. „Díky, mami. Nikdo se tě neprosil o přednášku.“",
           "mood": "angry",
           "followUps": [
             {
               "id": "b1",
               "style": "confront",
-              "label": "„Jdu to říct tělocvikáři, ať si tě vyslechne.“",
+              "label": "„Fajn, tak to řeknu tělocvikáři. Ať tě pak nesbírají z dráhy.“",
               "reaction": "„Tak běž, práskači.“ Mára si sáček vezme schválně před tebou a praští dveřmi skříňky.",
               "mood": "angry",
               "consequence": {
@@ -215,7 +216,7 @@
             {
               "id": "b2",
               "style": "empathic",
-              "label": "„Promiň, nechci kázat. Jen mám strach, že ti bude blbě.“",
+              "label": "„Sorry, nechci kázat. Jen nechci, abys mi pak odpadl na dráze.“",
               "reaction": "Mára zpomalí. „No... posledně mi trochu blbě bylo.“ Krabičku schová do batohu.",
               "mood": "neutral",
               "consequence": {
@@ -229,14 +230,14 @@
         {
           "id": "c",
           "style": "empathic",
-          "label": "„Díky, já ne. A co ty, jak ti po tom při běhu bývá?“",
+          "label": "„Dneska ne, ať mi pak není blbě. Ty to dáváš před každým během?“",
           "reaction": "Mára se podrbe na krku. „No... minule mi bušilo srdce jak blázen. Ale bez toho jsem nervózní.“",
           "mood": "stressed",
           "followUps": [
             {
               "id": "c1",
               "style": "empathic",
-              "label": "„Dneska to vynech, poběžíme spolu. A zajdem se poradit k prevenťákovi.“",
+              "label": "„Tak to dneska vynech taky, poběžíme spolu. A pak to zkusíme probrat s prevenťákem.“",
               "reaction": "Dlouho kouká na krabičku. „Hm. Tak jo, ale ty jdeš se mnou.“",
               "mood": "relieved",
               "consequence": {
@@ -248,7 +249,7 @@
             {
               "id": "c2",
               "style": "passive",
-              "label": "„No nic, je to tvoje věc.“ A jdu se převléct.",
+              "label": "„Tvoje tělo, tvoje věc. Já ti do toho kecat nebudu.“",
               "reaction": "„Přesně,“ řekne Mára, ale neusměje se. Krabička zůstává otevřená.",
               "mood": "neutral",
               "consequence": {
@@ -306,20 +307,21 @@
       "mood": "stressed",
       "intro": [
         "Sára sype do džusu zelený prášek. Část jí uteče na zem, protože se jí třesou ruce.",
-        "„To je jen přírodní čaj, soustředím se po něm na chemii. Akorát mi došel... Nepůjčíš mi stopadesát na další?“"
+        "„To je jen přírodní čaj, soustředím se po něm na chemii. Akorát mi došel... Nepůjčíš mi stopadesát na další?“",
+        "Minulý měsíc ti Sára bez řečí půjčila na lístek do kina. Teď se na tebe dívá jako na poslední šanci."
       ],
       "options": [
         {
           "id": "a",
           "style": "conform",
-          "label": "„Jasně, tady máš. Hlavně ať tu chemii dáš.“",
+          "label": "„Jasně, tady máš. Minule jsi mi taky pomohla.“",
           "reaction": "Sára si peníze rychle strčí do kapsy. „Jsi záchrana, fakt. Vrátím v pátek.“",
           "mood": "relieved",
           "followUps": [
             {
               "id": "a1",
               "style": "conform",
-              "label": "„V pohodě, hlavně to nikde neříkej.“",
+              "label": "„V pohodě. Hlavně to nikde neříkej, ať nemáš průšvih.“",
               "reaction": "„Jasně, mezi náma.“ Sára už někomu píše zprávu.",
               "mood": "neutral",
               "consequence": {
@@ -331,7 +333,7 @@
             {
               "id": "a2",
               "style": "empathic",
-              "label": "„Hele, klepou se ti ruce. Není to už moc?“",
+              "label": "„Hele, ale klepou se ti ruce. Fakt je to jen čaj?“",
               "reaction": "Sára si schová ruce do rukávů. „Bez toho je to horší. Ale o tom nechci mluvit tady.“",
               "mood": "stressed",
               "consequence": {
@@ -345,14 +347,14 @@
         {
           "id": "b",
           "style": "empathic",
-          "label": "„Na tohle ne, ale klepou se ti ruce. Jak ti je?“",
-          "reaction": "Sáře se lesknou oči. „Když si to nedám, je mi mizerně. A bez toho se neučím.“",
+          "label": "„Peníze ti teď nedám. Ale sedni si, vypadáš hrozně.“",
+          "reaction": "Sára si sedne na parapet a lesknou se jí oči. „Když si to nedám, je mi mizerně. A bez toho se neučím.“",
           "mood": "stressed",
           "followUps": [
             {
               "id": "b1",
               "style": "empathic",
-              "label": "„Pojď se mnou ke školní psycholožce. Nemusíš to říkat bez podpory.“",
+              "label": "„Zkusíme zajít za psycholožkou? Půjdu s tebou, nebudeš na to sama.“",
               "reaction": "Sára váhá a pak džus postaví na parapet. „Jen když tam počkáš.“",
               "mood": "relieved",
               "consequence": {
@@ -364,47 +366,47 @@
             {
               "id": "b2",
               "style": "passive",
-              "label": "„To zvládneš. Napij se vody a uvidíme se na chemii.“",
+              "label": "„Dej si vodu a něco sněz, to tě srovná. Chemii dáš.“",
               "reaction": "„Hm. Jo,“ řekne Sára a džus dopije, jakmile se otočíš.",
               "mood": "stressed",
               "consequence": {
                 "text": "Sára na tělocviku sedí bokem a třese se. Když potká tvůj pohled, uhne. Vypadá to, že by chtěla mluvit, ale neví jak.",
                 "mood": "stressed"
               },
-              "summary": "Zájem Sáře dovolí se otevřít, ale útěcha „to zvládneš“ téma zavře. S problémem, který přerůstá její síly, zůstává bez dospělého."
+              "summary": "Zájem Sáře dovolí se otevřít, ale rada „to tě srovná“ téma zavře. S problémem, který přerůstá její síly, zůstává bez dospělého."
             }
           ]
         },
         {
           "id": "c",
           "style": "confront",
-          "label": "„To není čaj, to je kratom. Jsi závislá, uvědom si to!“",
-          "reaction": "„Nekřič!“ Sára se rozhlédne po lidech kolem. „O ničem nic nevíš.“",
+          "label": "„Tohle je kratom, ne čaj. Na to ti půjčovat nebudu.“",
+          "reaction": "„Ztiš se!“ Sára se rozhlédne po lidech kolem. „O ničem nic nevíš. Bez toho to dneska nedám.“",
           "mood": "angry",
           "followUps": [
             {
               "id": "c1",
               "style": "confront",
-              "label": "„Když mi nedáš ten pytlík, řeknu to celé třídě.“",
+              "label": "„Tak mi ten pytlík dej. Nebo to řeknu tvý mámě, myslím to vážně.“",
               "reaction": "Sára pytlík sevře v pěsti a uteče. Džus se rozlije po podlaze.",
               "mood": "angry",
               "consequence": {
                 "text": "Sára se na tělocvik nedostavila. Zamkla se na záchodě a dopila zbytek, aby jí ho nikdo nevzal. Spolužačky ji hledají.",
                 "mood": "angry"
               },
-              "summary": "Vidíš závažnost, ale vydírání studem bere Sáře pocit bezpečí. Následuje útěk a situace se skrývá ještě hlouběji."
+              "summary": "Vidíš, jak vážné to je, ale výhrůžka bere Sáře pocit bezpečí. Následuje útěk a situace se skrývá ještě hlouběji."
             },
             {
               "id": "c2",
               "style": "empathic",
-              "label": "„Promiň, že jsem nahlas. Bojím se o tebe.“",
+              "label": "„Promiň, to bylo ostrý. Jenom se o tebe bojím.“",
               "reaction": "Sára se opře o automat. „Já taky,“ řekne skoro neslyšně.",
               "mood": "stressed",
               "consequence": {
                 "text": "Sára na konci rozcvičky přijde: „Promiň, že jsem tak vyjela.“ Zeptá se, jestli by za zdravotnicí šla radši s někým.",
                 "mood": "relieved"
               },
-              "summary": "Nálepka Sáru zraňuje, ale omluva dveře znovu otevírá. Přiznaný strach z obou stran vede k první žádosti o pomoc."
+              "summary": "Ostré pojmenování Sáru zraní, ale omluva dveře znovu otevírá. Přiznaný strach z obou stran vede k první žádosti o pomoc."
             }
           ]
         }
@@ -441,24 +443,25 @@
       "mood": "stressed",
       "intro": [
         "Filip má v ruce barevný vape. Je bledý a chvíli mu trvá, než si tě všimne.",
-        "„Hele... motá se mi celá místnost. Za chvíli mám matiku, písemku. Asi půjdu domů přes plot. Nikomu nic, jo?“"
+        "„Hele... motá se mi celá místnost. Za chvíli mám matiku, písemku. Asi půjdu domů přes plot.“",
+        "Víš, že má podmínečné vyloučení. „Prosím, nikomu nic. Další průšvih a letím ze školy.“"
       ],
       "options": [
         {
           "id": "a",
           "style": "passive",
-          "label": "„Jasně, nikomu nic. Hlavně si dej pohov.“",
-          "reaction": "Filip klouže po kachlíčkách dolů. „Jo... pohov.“ Oči má skelné.",
+          "label": "„Jasně, nikomu nic. Sedni si, za chvíli to přejde.“",
+          "reaction": "Filip klouže po kachlíčkách dolů. „Jo... za chvíli.“ Oči má skelné.",
           "mood": "stressed",
           "followUps": [
             {
               "id": "a1",
               "style": "passive",
-              "label": "Nechám ho tam, ať ho nikdo nenachytá.",
-              "reaction": "Filip neodpoví. Dveře se za tebou zavřou.",
+              "label": "Hlídám chodbu zvenku, ať ho tu nikdo nenachytá.",
+              "reaction": "Filip zvedne palec a opře se o zeď. Dveře se za tebou zavřou.",
               "mood": "stressed",
               "consequence": {
-                "text": "Uprostřed hry přiběhne školník: Filip je na záchodech v bezvědomí. Tělocvikář volá 155 a ptá se, kdo o něm věděl. Filipa odváží sanitka.",
+                "text": "Hlídáš chodbu, aby nikdo nešel dovnitř. Pak se ze záchodů ozve rána: Filip leží u umyvadla a nereaguje. Tělocvikář volá 155 a ptá se, kdo o něm věděl. Filipa odváží sanitka.",
                 "mood": "stressed",
                 "choices": [
                   {
@@ -475,12 +478,12 @@
                   }
                 ]
               },
-              "summary": "Mlčením chceš Filipa ochránit před trestem, ale zůstává bez dozoru. Kolaps tak zachytí až náhodný dospělý."
+              "summary": "Chceš Filipa ochránit před vyloučením, a tak hlídáš dveře místo něj. Kolaps nikdo nezachytí včas, protože u Filipa nikdo nebyl."
             },
             {
               "id": "a2",
               "style": "empathic",
-              "label": "Zastavím se ve dveřích: „Ne, bez dozoru tě tu nenechám.“",
+              "label": "Rozmyslím si to: „Promiň, ale samotnýho tě tu nenechám.“",
               "reaction": "Filip ti sevře rukáv. „Tak tu zůstaň.“",
               "mood": "stressed",
               "consequence": {
@@ -494,15 +497,15 @@
         {
           "id": "b",
           "style": "empathic",
-          "label": "„Sedni si, zůstanu tady. Co a kdy sis dal?“",
+          "label": "„Sedni si a nikam nechoď. Co sis dal a kdy?“",
           "reaction": "„Z vapu... HHC prý. Pět minut zpátky. Srdce mi bouchá.“",
           "mood": "stressed",
           "followUps": [
             {
               "id": "b1",
               "style": "empathic",
-              "label": "Volám na chodbu: „Prosím, přiveďte dospělého!“ a držím se u něj.",
-              "reaction": "Filip protestuje, ale ruku ti nepustí. Za chvíli přichází zdravotnice.",
+              "label": "„Zavolám dospělýho. Vím, co ti hrozí, ale tohle je důležitější.“",
+              "reaction": "Filip zbledne ještě víc, ale ruku ti nepustí. Za chvíli přichází zdravotnice.",
               "mood": "relieved",
               "consequence": {
                 "text": "Filip leží ve zdravotním koutku pod dohledem a čeká na záchranku. Písemku bude psát jindy. Zdravotnice ti říká: „Přesně tak se má pomáhat.“",
@@ -513,7 +516,7 @@
             {
               "id": "b2",
               "style": "passive",
-              "label": "Dám mu vodu a slíbím, že to nikomu neřeknu, když to přejde.",
+              "label": "Počkám s ním. Když to do zvonění přejde, nikdo se nic nedozví.",
               "reaction": "Filip pomalu upíjí. „Jsi fakt kámoš. Už je to trochu lepší.“ Pořád mluví pomalu.",
               "mood": "neutral",
               "consequence": {
@@ -541,26 +544,26 @@
         {
           "id": "c",
           "style": "confront",
-          "label": "„Ty jsi fakt blbej. Hulit před písemkou!“",
+          "label": "„Tos fakt musel před písemkou? Jestli tě tu najdou, letíš.“",
           "reaction": "Filip sebou trhne. „Nech mě bejt.“ Míří ke dveřím a chytá se zdi.",
           "mood": "angry",
           "followUps": [
             {
               "id": "c1",
               "style": "confront",
-              "label": "„Tak si běž domů, co je mi do toho.“",
+              "label": "„Tak si jdi. Ale já v tom jet nebudu.“",
               "reaction": "Filip vrávorá chodbou k zadnímu vchodu.",
               "mood": "angry",
               "consequence": {
                 "text": "Okny tělocvičny vidíte Filipa u plotu. Dospělí ho dobíhají u silnice, kde se posadil a neví, kde je.",
                 "mood": "stressed"
               },
-              "summary": "Zlost je pochopitelná, ale výsměch Filipa vyžene ven. Zmatený člověk u silnice je v mnohem větším nebezpečí."
+              "summary": "Zlost je pochopitelná, ale výčitky a tvůj odchod Filipa vyženou ven. Zmatený člověk u silnice je v mnohem větším nebezpečí."
             },
             {
               "id": "c2",
               "style": "confront",
-              "label": "Postavím se k němu: „Nikam nejdeš, volám učitelku.“",
+              "label": "Postavím se mezi něj a dveře: „Nikam nejdeš. Volám učitelku.“",
               "reaction": "„Nesnáším tě,“ řekne Filip, ale sedne si na zem.",
               "mood": "angry",
               "consequence": {
@@ -604,20 +607,21 @@
       "mood": "stressed",
       "intro": [
         "Matěj ti ukazuje animaci otevírané bedny. „Vidíš? O chlup!“",
-        "„Dlužím klukům patnáct set. Půjč mi dvě stovky, teď to fakt padne. Je to tutovka a všem to vrátím.“"
+        "„Dlužím klukům patnáct set. Půjč mi dvě stovky, teď to fakt padne. Je to tutovka a všem to vrátím.“",
+        "Minulý týden ti Matěj zaplatil oběd, když ti chyběly peníze. „Prosím. Zejtra ti to vrátím i s bonusem.“"
       ],
       "options": [
         {
           "id": "a",
           "style": "confront",
-          "label": "„Vždyť je to gambling. Můžeš si za to.“",
-          "reaction": "Matěj zrudne. „To není gambling, jsou to skiny! Vůbec to nechápeš.“",
+          "label": "„Dvě stovky na bednu? To je hazard, kámo. Ne.“",
+          "reaction": "Matěj zrudne. „To není hazard, jsou to skiny! Ty to nechápeš.“",
           "mood": "angry",
           "followUps": [
             {
               "id": "a1",
               "style": "empathic",
-              "label": "„Dobře, vysvětli mi to. Kolik tě to už stálo?“",
+              "label": "„Dobře, tak mi to vysvětli. Kolik jsi do toho už dal?“",
               "reaction": "Matěj chvíli počítá. „Asi... čtyři tisíce. Ty jo.“ Nahlas to říká poprvé.",
               "mood": "stressed",
               "consequence": {
@@ -629,7 +633,7 @@
             {
               "id": "a2",
               "style": "confront",
-              "label": "„Řeknu klukům, že ty prachy nikdy neuvidí.“",
+              "label": "„Dlužíš půlce třídy. Řeknu klukům, ať ti už nic nepůjčujou.“",
               "reaction": "„To neuděláš!“ Matěj po tobě chňapne a pak odejde.",
               "mood": "angry",
               "consequence": {
@@ -643,14 +647,14 @@
         {
           "id": "b",
           "style": "conform",
-          "label": "„Dvě stovky? Na, když je to tutovka.“",
+          "label": "„Na, dvě stovky. Minule jsi taky platil za mě.“",
           "reaction": "Matějovi se rozzáří oči. „Dneska se to otočí, uvidíš!“",
           "mood": "relieved",
           "followUps": [
             {
               "id": "b1",
               "style": "conform",
-              "label": "„Otevři to tady, chci to vidět!“",
+              "label": "„Otevři to tady, ať vidím tu tutovku!“",
               "reaction": "Kolečko se točí... a zastaví těsně vedle. „Skoro! Vidíš to?“ zasměje se křečovitě.",
               "mood": "stressed",
               "consequence": {
@@ -662,7 +666,7 @@
             {
               "id": "b2",
               "style": "passive",
-              "label": "„Jen mi je pak vrať.“ A jdu dál.",
+              "label": "„V pohodě, vrať mi to, až budeš mít.“ A jdu dál.",
               "reaction": "„Určitě!“ volá Matěj, ale už se dívá jen na displej.",
               "mood": "neutral",
               "consequence": {
@@ -676,14 +680,14 @@
         {
           "id": "c",
           "style": "empathic",
-          "label": "„Peníze na bednu ne. Ale jak dlouho tě to už žere?“",
-          "reaction": "Matěj sklopí mobil. „Od léta. Doma nevědí nic. Nemůžu kvůli tomu spát.“",
+          "label": "„Na bednu ti nedám. Ale co ti ti kluci udělají, když jim to nevrátíš?“",
+          "reaction": "Matěj sklopí mobil. „Prej si to vyberou jinak. A doma nevědí nic. Nemůžu kvůli tomu spát.“",
           "mood": "stressed",
           "followUps": [
             {
               "id": "c1",
               "style": "empathic",
-              "label": "„Pojďme sepsat, co komu dlužíš, a řekneme to někomu dospělému.“",
+              "label": "„Pojďme sepsat, co komu dlužíš. A někdo dospělej to musí vědět, sám to nevyřešíš.“",
               "reaction": "Matěj vytáhne papír. „Táta mě zabije... ale možná přes prevenťáka by to šlo.“",
               "mood": "relieved",
               "consequence": {
@@ -695,14 +699,14 @@
             {
               "id": "c2",
               "style": "conform",
-              "label": "„Tak já ti dám stovku, ale úplně naposledy.“",
-              "reaction": "„Naposled, přísahám.“ Matěj se usměje, ale oči mu utíkají k mobilu.",
+              "label": "„Tak ti dám stovku na oběd. Na oběd, ne na bednu, jo?“",
+              "reaction": "„Jasně, na oběd, přísahám.“ Matěj se usměje, ale oči mu utíkají k mobilu.",
               "mood": "neutral",
               "consequence": {
-                "text": "Stovka je pryč za tři vteřiny. „Ještě jedna a vážně končím,“ slyšíš v šatně Matěje říkat někomu jinému.",
+                "text": "Stovka na oběd vydržela do šatny. „Ještě jedna a vážně končím,“ slyšíš Matěje říkat někomu dalšímu.",
                 "mood": "stressed"
               },
-              "summary": "Matějovi dobře nasloucháš, ale pak ustupuješ tlaku. „Naposledy“ kolečko sázek nezastaví a svěřený problém zůstane bez pomoci."
+              "summary": "Nasloucháš a zkoušíš pomoct kompromisem, jenže peníze se u nutkavého hraní snadno přesunou jinam. Kolečko sázek se nezastaví a problém zůstává bez dospělého."
             }
           ]
         }
@@ -741,20 +745,21 @@
       "mood": "stressed",
       "intro": [
         "Tereza drží mobil displejem dolů. „Po Snapu koluje moje fotka. Někdo z ní přes AI udělal... jako že jsem nahá. Nejsem to já!“",
-        "„Všechno smažu a jdu domů. Už sem nikdy nepřijdu.“"
+        "„Všechno smažu a jdu domů. Už sem nikdy nepřijdu.“",
+        "„A hlavně to neříkej žádnýmu učiteli. Pak to bude řešit celá škola a máma to uvidí.“"
       ],
       "options": [
         {
           "id": "a",
           "style": "passive",
-          "label": "„Smaž to a nevšímej si toho, do týdne to všichni zapomenou.“",
+          "label": "„Smaž si to a ignoruj to. Za týden to všichni zapomenou.“",
           "reaction": "Tereza kývne a třesoucíma se rukama začne mazat zprávy. „Tak jo...“",
           "mood": "stressed",
           "followUps": [
             {
               "id": "a1",
               "style": "passive",
-              "label": "Odcházím, ať má klid.",
+              "label": "Nechám ji jít. Chce být sama a má na to právo.",
               "reaction": "Tereza se zvedne a zamíří k východu se svěšenou hlavou.",
               "mood": "stressed",
               "consequence": {
@@ -766,7 +771,7 @@
             {
               "id": "a2",
               "style": "empathic",
-              "label": "„Počkej, nemaž. Zapišme si aspoň, kdo a kdy to poslal.“",
+              "label": "„Počkej, ještě nemaž. Zapišme si aspoň, kdo to poslal a kdy.“",
               "reaction": "Tereza se zarazí. „Ještě mi tu zbyla jedna zpráva.“ Zapisuješ jméno účtu a čas, obrázek neotvíráte.",
               "mood": "neutral",
               "consequence": {
@@ -780,14 +785,14 @@
         {
           "id": "b",
           "style": "confront",
-          "label": "„Kdo to byl? Jdeme mu rozbít hubu!“",
+          "label": "„Kdo to byl? Tohle mu neprojde, jdu za ním.“",
           "reaction": "„Ne! Pak si to budou posílat ještě víc!“ Tereza se rozbrečí naplno.",
           "mood": "stressed",
           "followUps": [
             {
               "id": "b1",
               "style": "confront",
-              "label": "Vyběhnu a před všemi obviním prvního podezřelého.",
+              "label": "Jdu do třídy a před všema to na něj řeknu.",
               "reaction": "Za zády slyšíš Terezu: „Prosím tě, ne!“",
               "mood": "angry",
               "consequence": {
@@ -799,7 +804,7 @@
             {
               "id": "b2",
               "style": "empathic",
-              "label": "Nadechnu se: „Promiň. Co teď potřebuješ ty?“",
+              "label": "Zastavím se: „Promiň. Co teď potřebuješ ty?“",
               "reaction": "„Aby to zmizelo. A abych to nemusela říkat bez někoho,“ šeptne Tereza.",
               "mood": "stressed",
               "consequence": {
@@ -813,15 +818,15 @@
         {
           "id": "c",
           "style": "empathic",
-          "label": "„Je mi to líto. Není to tvoje vina a věřím ti.“",
+          "label": "„Věřím ti, že to nejsi ty. A nemůžeš za to.“",
           "reaction": "Tereza se poprvé podívá nahoru. „Vážně? Připadám si špinavá.“",
           "mood": "stressed",
           "followUps": [
             {
               "id": "c1",
               "style": "empathic",
-              "label": "„Nic nemaž, zapíšeme účet a čas a půjdeme spolu za třídní.“",
-              "reaction": "Tereza si utře oči. „Tak pojď. Než si to rozmyslím.“",
+              "label": "„Bez učitelů to ze Snapu nedostaneme. Ale půjdu s tebou a mluvit můžu já.“",
+              "reaction": "Tereza dlouho mlčí. Pak si utře oči. „Tak pojď. Než si to rozmyslím.“",
               "mood": "relieved",
               "consequence": {
                 "text": "Třídní řeší nahlášení platformě, volá rodičům a policii. Ve třídě zaznělo, že přeposílání je taky ubližování. Tereza sedí vedle tebe a zhluboka dýchá.",
@@ -832,7 +837,7 @@
             {
               "id": "c2",
               "style": "passive",
-              "label": "„Běž domů, já ti napíšu úkoly.“",
+              "label": "„Dobře, nikomu. Běž domů, já ti pošlu úkoly.“",
               "reaction": "Tereza vděčně kývne a balí si věci. Mobil vypíná.",
               "mood": "neutral",
               "consequence": {
@@ -891,24 +896,25 @@
       "mood": "neutral",
       "intro": [
         "V třídní skupině přistála další nálepka s Kubovým obličejem. Vedle vás se ozývá smích. „Vždyť je to sranda!“",
-        "Kuba pokrčí rameny. „Jo, v pohodě... Všichni to mají. Ty sis ji taky uložil/a?“"
+        "Nálepky dělá Dan, tvůj nejlepší kámoš. Zrovna ti píše: „Dobrý, ne? 😂“",
+        "Kuba pokrčí rameny. „Jo, v pohodě... Všichni to mají. Ty ji máš taky?“"
       ],
       "options": [
         {
           "id": "a",
           "style": "conform",
-          "label": "Směju se taky a posílám nálepku dál.",
+          "label": "Pošlu Danovi 😂, ať nejsem za suchara.",
           "reaction": "Kuba se zasměje o vteřinu později než ostatní. „Jo, dobrý.“",
           "mood": "stressed",
           "followUps": [
             {
               "id": "a1",
               "style": "conform",
-              "label": "„Mám ještě lepší fotku, udělám další.“",
+              "label": "„Mám ještě lepší fotku, udělej z ní další.“",
               "reaction": "Skupina jásá. Kuba si potichu sundá brýle a otírá je.",
               "mood": "stressed",
               "consequence": {
-                "text": "Tvoje nálepka má třicet reakcí. Kuba nechce do žádného týmu, a když mu někdo přihraje, odejde z hřiště. Třídní si tě zve kvůli chatu.",
+                "text": "Nálepka z tvojí fotky má třicet reakcí. Kuba nechce do žádného týmu, a když mu někdo přihraje, odejde z hřiště. Třídní si tě zve kvůli chatu.",
                 "mood": "angry"
               },
               "summary": "Smích ti přinese chvilkovou popularitu a Kubovi další ponížení. Skupinu posouváš od přihlížení k ubližování."
@@ -916,7 +922,7 @@
             {
               "id": "a2",
               "style": "empathic",
-              "label": "Všimnu si jeho výrazu a nálepku smažu. „Promiň, tohle nebylo fér.“",
+              "label": "Pak si všimnu Kubova výrazu a nálepku smažu. „Promiň, tohle nebylo fér.“",
               "reaction": "Kuba zamrká. „Dík... Ostatní nejspíš nepřestanou.“",
               "mood": "neutral",
               "consequence": {
@@ -930,14 +936,14 @@
         {
           "id": "b",
           "style": "empathic",
-          "label": "Odvedu ho stranou: „Je to pro tebe fakt sranda?“",
-          "reaction": "Kuba dlouho mlčí. „Není. Bojím se, že když něco řeknu, bude to horší.“",
+          "label": "Odvedu Kubu stranou: „Hele, fakt ti to nevadí?“",
+          "reaction": "Kuba dlouho mlčí. „Vadí. Ale bojím se, že když něco řeknu, bude to horší.“",
           "mood": "stressed",
           "followUps": [
             {
               "id": "b1",
               "style": "empathic",
-              "label": "„Napíšu tam, ať toho nechají. A půjdu s tebou za třídní.“",
+              "label": "„Napíšu tam, ať toho nechají, i Danovi. A jestli chceš, půjdu s tebou za třídní.“",
               "reaction": "Kuba vydechne. „Napiš to... a já ty screeny mám.“",
               "mood": "relieved",
               "consequence": {
@@ -949,7 +955,7 @@
             {
               "id": "b2",
               "style": "passive",
-              "label": "„To mě mrzí. Třeba skupinu prostě ztlum.“",
+              "label": "„Tak jo, když říkáš. Kdyby něco, tu skupinu si ztlum.“",
               "reaction": "„Asi jo.“ Kuba ztlumí chat, ale pak se na něj stejně podívá.",
               "mood": "stressed",
               "consequence": {
@@ -963,14 +969,14 @@
         {
           "id": "c",
           "style": "confront",
-          "label": "Do skupiny napíšu: „Jste banda ubožáků!“",
-          "reaction": "Chat vybuchne. Kuba zbledne: „Proč jsi to dělal/a? Teď to bude na mně.“",
+          "label": "Do skupiny napíšu: „Jste fakt trapný. Dane, ty hlavně.“",
+          "reaction": "Chat vybuchne a Dan ti píše „co blbneš?“. Kuba zbledne: „Proč jsi to psal/a? Teď to bude na mně.“",
           "mood": "angry",
           "followUps": [
             {
               "id": "c1",
               "style": "confront",
-              "label": "Pouštím se do hádky a posílám urážky zpět.",
+              "label": "Když se do mě opřou, vracím jim to stejně.",
               "reaction": "Přibývají nálepky, teď i s tebou. Kuba zavírá mobil.",
               "mood": "angry",
               "consequence": {
@@ -1027,20 +1033,21 @@
       "mood": "stressed",
       "intro": [
         "Z Emina batohu kape limonáda. Parta u okna se směje a odchází.",
-        "„Není to poprvé,“ zašeptá Ema. „Prosím, slib mi, že to nikomu neřekneš. Bude to pak horší.“"
+        "„Není to poprvé,“ zašeptá Ema. „Minule to někdo nahlásil a pak mi zničili sešity.“",
+        "„Prosím, slib mi, že to nikomu neřekneš. Bude to pak horší.“"
       ],
       "options": [
         {
           "id": "a",
           "style": "confront",
-          "label": "Jdu za partou: „Zaplatíte jí to, nebo uvidíte!“",
+          "label": "Jdu za partou: „Hej! To jí zaplatíte!“",
           "reaction": "Parta se zastaví. „A co uděláš?“ Ema schová obličej do dlaní.",
           "mood": "angry",
           "followUps": [
             {
               "id": "a1",
               "style": "confront",
-              "label": "Strčím do nejbližšího z nich.",
+              "label": "Když se mi vysmějou, strčím do toho největšího.",
               "reaction": "Sklenice letí na zem, všichni natáčejí. Ema je pryč.",
               "mood": "angry",
               "consequence": {
@@ -1066,14 +1073,14 @@
         {
           "id": "b",
           "style": "passive",
-          "label": "„Dobře, slibuju. Nikomu ani slovo.“",
+          "label": "„Dobře, slibuju. Je to tvoje rozhodnutí.“",
           "reaction": "Ema si oddechne. „Díky.“ Ale ramena má pořád u uší.",
           "mood": "relieved",
           "followUps": [
             {
               "id": "b1",
               "style": "passive",
-              "label": "Pomůžu vytřít stůl a dál to neřeším.",
+              "label": "Pomůžu jí usušit sešity a dál to neřeším.",
               "reaction": "„Jsi poklad,“ usměje se Ema smutně.",
               "mood": "neutral",
               "consequence": {
@@ -1113,7 +1120,7 @@
         {
           "id": "c",
           "style": "empathic",
-          "label": "„Vidím, že se bojíš. Mlčet slíbit nemůžu, ale nic neudělám za tvými zády.“",
+          "label": "„Mlčet slíbit nemůžu. Ale nic neudělám bez toho, abys o tom věděla.“",
           "reaction": "Ema hledá slova. „Fakt by se mohlo něco změnit?“",
           "mood": "stressed",
           "followUps": [
@@ -1132,7 +1139,7 @@
             {
               "id": "c2",
               "style": "passive",
-              "label": "„Rozmysli si to, zítra ti napíšu.“",
+              "label": "„Rozmysli si to v klidu, zítra se domluvíme.“",
               "reaction": "„Zítra... jo.“ Ema se ohlédne po partě u dveří.",
               "mood": "stressed",
               "consequence": {
@@ -1178,20 +1185,21 @@
       "mood": "neutral",
       "intro": [
         "Parta volá Lukáše ven. Zavrtí hlavou a dál píše.",
-        "„Nechci. Nova mi rozumí líp než vy. Je to chatbot, no a? Nikdy mě nezradí a nesoudí.“"
+        "„Nechci. Nova mi rozumí líp než vy. Je to chatbot, no a? Nikdy mě nezradí a nesoudí.“",
+        "Loni, když mu umřel děda, se Lukáš s nikým nebavil. Nova byla jediná, komu psal."
       ],
       "options": [
         {
           "id": "a",
           "style": "empathic",
-          "label": "„Co ti na tom psaní s ní dělá dobře?“",
-          "reaction": "Lukáš překvapeně vzhlédne. „Že se nemusím bát, že řeknu blbost. Po tom základu...“ nedokončí.",
+          "label": "„A o čem si s ní píšeš?“",
+          "reaction": "Lukáš překvapeně vzhlédne. „O všem. Hlavně o dědovi. U ní se nemusím bát, že řeknu blbost.“",
           "mood": "stressed",
           "followUps": [
             {
               "id": "a1",
               "style": "empathic",
-              "label": "„U mě blbosti říkat můžeš. Dáme po škole jen my dva kofolu?“",
+              "label": "„Se mnou můžeš taky kecat blbosti. Kofola po škole, jen my dva?“",
               "reaction": "Lukáš se skoro usměje. „Jen my dva? Tak možná jo.“",
               "mood": "relieved",
               "consequence": {
@@ -1203,7 +1211,7 @@
             {
               "id": "a2",
               "style": "passive",
-              "label": "„Aha, tak to chápu. Nebudu rušit.“",
+              "label": "„Jestli ti pomáhá, tak je to fajn. Nebudu rušit.“",
               "reaction": "„Jo... dík,“ řekne Lukáš, jako by čekal ještě něco.",
               "mood": "neutral",
               "consequence": {
@@ -1217,14 +1225,14 @@
         {
           "id": "b",
           "style": "confront",
-          "label": "„To je jen program. Měl bys žít normálně, vypni to.“",
-          "reaction": "Lukášovi ztuhne obličej. „Přesně proto si píšu s ní.“",
+          "label": "„Lukáši, to je program. Odpovídá ti to, co chceš slyšet.“",
+          "reaction": "Lukášovi ztuhne obličej. „Přesně tohle říkají všichni. Proto si píšu s ní.“",
           "mood": "angry",
           "followUps": [
             {
               "id": "b1",
               "style": "confront",
-              "label": "Vezmu mu mobil: „Dneska budeš s náma!“",
+              "label": "Vezmu mu mobil: „Dneska jdeš s náma, žádný výmluvy!“",
               "reaction": "„VRAŤ MI TO!“ Lukášův hlas prořízne chodbu. Všichni se otočí.",
               "mood": "angry",
               "consequence": {
@@ -1250,14 +1258,14 @@
         {
           "id": "c",
           "style": "passive",
-          "label": "Pokrčím rameny: „Jak chceš,“ a jdu za partou.",
+          "label": "Nechám ho být: „Jak chceš. Kdyby něco, jsme venku.“",
           "reaction": "Lukáš kývne a píše dál, rychleji.",
           "mood": "neutral",
           "followUps": [
             {
               "id": "c1",
               "style": "conform",
-              "label": "Parta se ptá, co dělá, a já: „Píše si s virtuální holkou.“",
+              "label": "Parta se ptá, co dělá, a já zavtipkuju: „Randí s chatbotem.“",
               "reaction": "Ozve se smích. Lukáš ho slyší přes půl chodby.",
               "mood": "angry",
               "consequence": {
@@ -1276,7 +1284,7 @@
                 "text": "Na střídačce vedle tebe je volné místo. Po deseti minutách si tam Lukáš mlčky sedne. Nemluvíte, ale to nevadí.",
                 "mood": "relieved"
               },
-              "summary": "Po nezájmu se vracíš s pozváním, které nic nevynucuje. Volné místo Lukášovi ukazuje, že s ním někdo počítá."
+              "summary": "Po odchodu se vracíš s pozváním, které nic nevynucuje. Volné místo Lukášovi ukazuje, že s ním někdo počítá."
             }
           ]
         }
