@@ -107,7 +107,7 @@ export function buildLayout(s) {
       npcs.push({ id: c.id, x, y })
     })
   }
-  const spawn = { x: classroom.x + classroom.w / 2, y: classroom.y + 2.3 }
+  const spawn = { x: classroom.x + classroom.w / 2, y: classroom.y + 3 }
   return { W, H, grid, rooms, classroom, locked, corridor, doors, npcs, spawn, decor, solids }
 }
 

@@ -25,6 +25,39 @@ export function World({ s, state, act, session, moodOf, onList }) {
   const nearRef = useRef(near)
   const touch = useMemo(coarse, [])
 
+  // Plovoucí joystick: objeví se tam, kam žák položí prst (jen dotyk, ne myš).
+  const stick = useRef(null), knob = useRef(null), origin = useRef(null)
+  const [used, setUsed] = useState(false)
+  const R = 50
+  const stickDown = (e) => {
+    if (e.pointerType === 'mouse' || e.target.closest('button') || origin.current) return
+    const r = view.current.getBoundingClientRect()
+    origin.current = { x: e.clientX, y: e.clientY, id: e.pointerId }
+    try { view.current.setPointerCapture(e.pointerId) } catch { /* */ }
+    Object.assign(stick.current.style, { display: 'grid', left: `${e.clientX - r.left}px`, top: `${e.clientY - r.top}px` })
+    knob.current.style.transform = ''
+    if (!used) setUsed(true)
+  }
+  const stickMove = (e) => {
+    const o = origin.current
+    if (!o || o.id !== e.pointerId) return
+    let dx = e.clientX - o.x, dy = e.clientY - o.y
+    const d = Math.hypot(dx, dy)
+    if (d > R) { dx *= R / d; dy *= R / d }
+    joy.current = d < 6 ? { x: 0, y: 0 } : { x: dx / R, y: dy / R }
+    knob.current.style.transform = `translate(${dx}px, ${dy}px)`
+  }
+  const stickUp = (e) => {
+    if (origin.current?.id !== e.pointerId) return
+    origin.current = null
+    joy.current = { x: 0, y: 0 }
+    stick.current.style.display = 'none'
+  }
+
+  // Šipka „ven ze třídy“, dokud žák poprvé neopustí třídu.
+  const hint = useRef(null), leftClass = useRef(state.order.length > 0)
+  const exitDoor = L.doors[L.doors.length - 1]
+
   const talk = (cid) => { if (cid && !state.talks[cid]) { savePos(session.token, pos.current); act('talk', { c: cid }) } }
   const talkRef = useRef(talk)
   talkRef.current = talk
@@ -63,6 +96,11 @@ export function World({ s, state, act, session, moodOf, onList }) {
       world.current.style.transform = `translate3d(${cam(vw, x * T * z, L.W * T * z)}px, ${cam(vh, y * T * z, L.H * T * z)}px, 0) scale(${z})`
       me.current.style.transform = `translate3d(${x * T - 20}px, ${y * T - 54}px, 0)`
       me.current.style.zIndex = Math.round(y * 10)
+      if (hint.current) {
+        const c = L.classroom, inClass = x >= c.x && x <= c.x + c.w && y >= c.y && y <= c.y + c.h
+        if (!inClass) leftClass.current = true
+        hint.current.style.display = !leftClass.current && inClass ? 'flex' : 'none'
+      }
       const n = nearestNpc(L, pos.current)?.id || null
       if (n !== nearRef.current) { nearRef.current = n; setNear(n) }
       raf = requestAnimationFrame(frame)
@@ -75,18 +113,21 @@ export function World({ s, state, act, session, moodOf, onList }) {
   const edge = (n) => (n.x > L.W - 4 ? 'right' : n.x < 4 ? 'left' : 'center')
   const nc = near && getCharacter(s, near), done = nc && !!state.talks[near]
   return (
-    <main className="relative flex-1 overflow-hidden bg-[#0c1714]" ref={view} style={{ touchAction: 'none' }} aria-label="Mapa školy. Pohyb: W A S D nebo šipky. Rozhovor: E.">
-      <div ref={world} className="absolute top-0 left-0 origin-top-left will-change-transform" style={{
-        width: L.W * T, height: L.H * T, borderRadius: 6,
-        // Zdi: tmavé cihly.
-        background: `repeating-linear-gradient(0deg, transparent 0 ${T / 4 - 2}px, rgb(0 0 0 / .35) ${T / 4 - 2}px ${T / 4}px), repeating-linear-gradient(90deg, transparent 0 ${T / 2 - 2}px, rgb(0 0 0 / .25) ${T / 2 - 2}px ${T / 2}px), #3a3f3c`,
-      }}>
+    <main className="relative flex-1 overflow-hidden bg-[#0c1714] select-none" ref={view} style={{ touchAction: 'none' }} aria-label="Mapa školy. Pohyb: W A S D nebo šipky. Rozhovor: E."
+      onPointerDown={stickDown} onPointerMove={stickMove} onPointerUp={stickUp} onPointerCancel={stickUp}>
+      <div ref={stick} aria-hidden className="pointer-events-none absolute z-[2000] size-28 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-chalk/40 bg-black/30" style={{ display: 'none' }}>
+        <span ref={knob} className="size-12 rounded-full bg-chalk/85 shadow-lg" />
+      </div>
+      <div ref={world} className="absolute top-0 left-0 origin-top-left will-change-transform" style={{ width: L.W * T, height: L.H * T, background: WALL_BG }}>
         <Floor r={L.corridor} color="#3a4d48" label={null} />
         {L.locked.map((r) => <Floor key={r.id} r={r} color="#5a4a3a" label />)}
-        {L.doors.map((d, i) => <Floor key={i} r={d} color="#3a4d48" />)}
+        {L.doors.map((d, i) => <Door key={i} d={d} />)}
         <Floor r={L.classroom} color="#3b4a5c" label />
         {L.rooms.map((r) => <Floor key={r.id} r={r} color={r.location.color} label={r.location.name} />)}
+        <Walls L={L} />
         {L.decor.map((d, i) => <Decor key={i} d={d} T={T} />)}
+        {exitDoor && <div ref={hint} className="exit-hint pointer-events-none absolute flex -translate-x-1/2 items-center gap-1 font-bold text-sun" style={{ left: (exitDoor.x + exitDoor.w / 2) * T, top: exitDoor.y * T + 6, zIndex: 3, display: 'none' }}>
+          <span className="text-2xl leading-none drop-shadow">{exitDoor.up ? '↓' : '↑'}</span><span className="rounded-md bg-black/75 px-2 py-0.5 text-sm whitespace-nowrap">{s.texts.exitHint || 'Ven na chodbu'}</span></div>}
         {L.rooms.map((r) => <Label key={r.id} r={r} text={r.location.name} />)}
         <Label r={L.classroom} text={s.texts.startRoom || 'Třída'} />
         {L.locked.map((r) => <Label key={r.id} r={r} text={s.texts.lockedRoom || 'Zamčeno'} />)}
@@ -116,7 +157,7 @@ export function World({ s, state, act, session, moodOf, onList }) {
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-        {touch ? <Joystick joy={joy} /> : <p className="rounded-xl bg-black/55 px-3 py-2 text-sm text-dim"><Kbd>W</Kbd><Kbd>A</Kbd><Kbd>S</Kbd><Kbd>D</Kbd> pohyb · <Kbd>E</Kbd> mluvit</p>}
+        {touch ? (!used && <p className="flex items-center gap-2 rounded-xl bg-black/60 px-3 py-2 text-sm"><span className="text-xl">👆</span> Polož prst kamkoli a táhni</p>) : <p className="rounded-xl bg-black/55 px-3 py-2 text-sm text-dim"><Kbd>W</Kbd><Kbd>A</Kbd><Kbd>S</Kbd><Kbd>D</Kbd> pohyb · <Kbd>E</Kbd> mluvit</p>}
         {nc && !done && <button onClick={() => talk(near)} className="btn-sun pointer-events-auto animate-rise shadow-xl"><MessageCircle size={20} /> Mluvit: {nc.name} ({s.settings.talkCostMinutes} min)</button>}
       </div>
       <button onClick={onList} className="btn-line absolute top-3 right-3 min-h-10 bg-board/80 px-3 py-2 text-sm"><List size={16} /> Seznam postav</button>
@@ -146,25 +187,40 @@ function Floor({ r, color, label }) {
   )
 }
 
+// Zdi: světlé cihly shora, tmavé čelo tam, kde zeď stojí nad podlahou, a ostrá hrana u podlahy.
+const WALL_BG = `repeating-linear-gradient(0deg, transparent 0 ${T / 4 - 2}px, rgb(0 0 0 / .22) ${T / 4 - 2}px ${T / 4}px), repeating-linear-gradient(90deg, transparent 0 ${T / 2 - 2}px, rgb(0 0 0 / .14) ${T / 2 - 2}px ${T / 2}px), #7b807b`
+function Walls({ L }) {
+  const { faces, edges } = useMemo(() => {
+    const floor = (x, y) => L.grid[y]?.[x] === 1
+    let faces = '', edges = ''
+    for (let y = 0; y < L.H; y++) for (let x = 0; x < L.W; x++) {
+      if (floor(x, y)) continue
+      if (floor(x, y + 1)) faces += `M${x * T} ${(y + 0.55) * T}h${T}v${0.45 * T}h${-T}z`
+      if (floor(x, y + 1)) edges += `M${x * T} ${(y + 1) * T}h${T}`
+      if (floor(x, y - 1)) edges += `M${x * T} ${y * T}h${T}`
+      if (floor(x + 1, y)) edges += `M${(x + 1) * T} ${y * T}v${T}`
+      if (floor(x - 1, y)) edges += `M${x * T} ${y * T}v${T}`
+    }
+    return { faces, edges }
+  }, [L])
+  return (
+    <svg className="pointer-events-none absolute inset-0" width={L.W * T} height={L.H * T} aria-hidden style={{ zIndex: 1 }}>
+      <path d={faces} fill="#3b403c" />
+      <path d={faces.replace(/v[\d.]+h-?[\d.]+z/g, '')} stroke="#9aa09a" strokeWidth="2" fill="none" />
+      <path d={edges} stroke="#141716" strokeWidth="3" fill="none" />
+    </svg>
+  )
+}
+
+// Dveře: dřevěný práh se zárubněmi, aby byl průchod vidět i na malém displeji.
+const Door = ({ d }) => (
+  <div className="absolute" style={{ zIndex: 2, left: d.x * T, top: d.y * T, width: d.w * T, height: d.h * T,
+    background: `repeating-linear-gradient(90deg, transparent 0 ${T / 2 - 2}px, rgb(0 0 0 / .18) ${T / 2 - 2}px ${T / 2}px), #9a7a52` }}>
+    <span className="absolute inset-y-0 -left-1.5 w-3 bg-[#4a3626]" /><span className="absolute inset-y-0 -right-1.5 w-3 bg-[#4a3626]" />
+  </div>
+)
+
 // Cedulka nad dveřmi, aby ji vybavení u zadní stěny nezakrylo.
 const Label = ({ r, text }) => (
   <span className="absolute -translate-x-1/2 rounded-lg bg-black/60 px-2 py-1 font-display text-sm font-bold whitespace-nowrap" style={{ left: (r.x + r.w / 2) * T, top: (r.up ? r.y + r.h - 0.75 : r.y + 0.2) * T, zIndex: 1 }}>{text}</span>
 )
-
-function Joystick({ joy }) {
-  const knob = useRef(null), base = useRef(null)
-  const set = (e) => {
-    const b = base.current.getBoundingClientRect(), R = b.width / 2
-    let x = e.clientX - b.left - R, y = e.clientY - b.top - R
-    const d = Math.hypot(x, y); if (d > R) { x *= R / d; y *= R / d }
-    joy.current = { x: x / R, y: y / R }
-    knob.current.style.transform = `translate(${x}px, ${y}px)`
-  }
-  const end = () => { joy.current = { x: 0, y: 0 }; knob.current.style.transform = '' }
-  return (
-    <div ref={base} aria-label="Ovladač pohybu" className="pointer-events-auto grid size-32 place-items-center rounded-full border-2 border-chalk/30 bg-black/35" style={{ touchAction: 'none' }}
-      onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); set(e) }} onPointerMove={(e) => e.buttons && set(e)} onPointerUp={end} onPointerCancel={end}>
-      <span ref={knob} className="size-14 rounded-full bg-chalk/80 shadow-lg" />
-    </div>
-  )
-}

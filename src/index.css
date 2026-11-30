@@ -118,3 +118,6 @@
 @keyframes cower { to { transform: translateY(4px) scale(.94); } }
 @keyframes emote-pop { from { transform: scale(0) translateY(10px); opacity: 0; } }
 @keyframes typing { 50% { transform: translateY(-4px); opacity: .5; } }
+
+.exit-hint { animation: exit-bob 0.9s ease-in-out infinite; }
+@keyframes exit-bob { 50% { transform: translateY(-6px); } }

@@ -37,7 +37,7 @@ export function validateScenario(s) {
   else {
     for (const k of ['act1Title', 'bellTitle', 'bellText', 'act2Title', 'act2Intro', 'missedTitle', 'missedIntro', 'endTitle', 'endText', 'helpTitle']) str(s.texts[k], `texts.${k}`)
     lines(s.texts.act1Intro, 'texts.act1Intro')
-    for (const k of ['startRoom', 'lockedRoom']) if (s.texts[k] !== undefined) str(s.texts[k], `texts.${k}`)
+    for (const k of ['startRoom', 'lockedRoom', 'exitHint']) if (s.texts[k] !== undefined) str(s.texts[k], `texts.${k}`)
   }
   if (!Array.isArray(s.help)) err('help', 'má být pole')
   else s.help.forEach((h, i) => { if (!isObj(h)) return err(`help[${i}]`, 'má být objekt'); str(h.name, `help[${i}].name`); str(h.contact, `help[${i}].contact`); if (h.note !== undefined) str(h.note, `help[${i}].note`) })
